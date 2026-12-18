@@ -1,6 +1,13 @@
 import { clerkMiddleware } from '@clerk/nextjs/server';
+import { NextResponse } from 'next/server';
 
-export default clerkMiddleware();
+// Clerk throws on every request when its keys are missing (e.g. a Vercel
+// project without the env vars set). Only run it once both keys exist.
+const clerkConfigured = Boolean(
+  process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY
+);
+
+export default clerkConfigured ? clerkMiddleware() : () => NextResponse.next();
 
 export const config = {
   matcher: [
