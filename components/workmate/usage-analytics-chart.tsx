@@ -1,7 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts"
+import {
+  Area,
+  CartesianGrid,
+  ComposedChart,
+  Line,
+  XAxis,
+  YAxis,
+} from "recharts"
 
 import {
   ChartContainer,
@@ -44,7 +51,7 @@ function UsageChartTooltip({ active, payload }: CustomTooltipProps) {
   }
 
   return (
-    <div className="min-w-48 rounded-lg border border-border bg-card p-3 text-xs shadow-sm">
+    <div className="min-w-48 rounded-xl border border-border bg-card p-3 text-xs shadow-card shadow-sm">
       <div className="border-b border-border pb-1.5 font-medium text-text-primary">
         {point.dayLabel}
       </div>
@@ -54,7 +61,7 @@ function UsageChartTooltip({ active, payload }: CustomTooltipProps) {
             <span className="size-2 rounded-full bg-primary" />
             Conversations
           </span>
-          <span className="font-mono font-semibold text-text-primary tabular-nums">
+          <span className="font-semibold text-text-primary tabular-nums">
             {point.conversations.toLocaleString()}
           </span>
         </div>
@@ -63,13 +70,13 @@ function UsageChartTooltip({ active, payload }: CustomTooltipProps) {
             <span className="size-2 rounded-full bg-[#334155]" />
             AI resolution rate
           </span>
-          <span className="font-mono font-semibold text-text-primary tabular-nums">
+          <span className="font-semibold text-text-primary tabular-nums">
             {point.resolutionRate}%
           </span>
         </div>
         <div className="flex items-center justify-between gap-4 pt-0.5 text-[11px] text-text-tertiary">
           <span>Escalated to human</span>
-          <span className="font-mono tabular-nums">{point.escalated}</span>
+          <span className="tabular-nums">{point.escalated}</span>
         </div>
       </div>
     </div>
@@ -94,7 +101,7 @@ export function UsageAnalyticsChart({ data }: UsageAnalyticsChartProps) {
   return (
     <section
       aria-label="Usage analytics"
-      className="flex h-full flex-col justify-between rounded-lg border border-border bg-card p-5"
+      className="flex h-full flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-card"
     >
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -144,17 +151,17 @@ export function UsageAnalyticsChart({ data }: UsageAnalyticsChartProps) {
         <div className="flex items-center gap-2">
           <span className="h-0.5 w-3.5 rounded-full bg-primary" />
           <span className="text-text-secondary">Conversations</span>
-          <span className="font-mono font-semibold text-text-primary tabular-nums">
+          <span className="font-semibold text-text-primary tabular-nums">
             {totalConversations.toLocaleString()}
           </span>
         </div>
         <div className="flex items-center gap-2">
           <span className="h-0.5 w-3.5 border-t-2 border-dashed border-[#334155]" />
           <span className="text-text-secondary">AI resolution trend</span>
-          <span className="font-mono font-semibold text-text-primary tabular-nums">
+          <span className="font-semibold text-text-primary tabular-nums">
             {latestResolution}%
           </span>
-          <span className="font-mono text-[11px] font-medium text-status-active tabular-nums">
+          <span className="text-[11px] font-medium text-status-active tabular-nums">
             +{resolutionDelta} pts
           </span>
         </div>
@@ -166,7 +173,7 @@ export function UsageAnalyticsChart({ data }: UsageAnalyticsChartProps) {
           config={chartConfig}
           className="aspect-auto h-[230px] w-full"
         >
-          <LineChart
+          <ComposedChart
             data={data}
             margin={{ top: 8, right: 8, left: -14, bottom: 0 }}
           >
@@ -208,15 +215,23 @@ export function UsageAnalyticsChart({ data }: UsageAnalyticsChartProps) {
             )}
             <ChartTooltip content={<UsageChartTooltip />} />
             {showConversations && (
-              <Line
+              <Area
                 yAxisId="left"
                 type="monotone"
                 dataKey="conversations"
                 name="Conversations"
                 stroke="#2563eb"
+                fill="#2563eb"
+                fillOpacity={0.07}
+                isAnimationActive={false}
                 strokeWidth={2}
                 dot={{ r: 3, fill: "#2563eb", strokeWidth: 0 }}
-                activeDot={{ r: 5, fill: "#2563eb", stroke: "#ffffff", strokeWidth: 2 }}
+                activeDot={{
+                  r: 5,
+                  fill: "#2563eb",
+                  stroke: "#ffffff",
+                  strokeWidth: 2,
+                }}
               />
             )}
             {showResolution && (
@@ -228,11 +243,22 @@ export function UsageAnalyticsChart({ data }: UsageAnalyticsChartProps) {
                 stroke="#334155"
                 strokeWidth={1.75}
                 strokeDasharray="4 4"
-                dot={{ r: 3, fill: "#ffffff", stroke: "#334155", strokeWidth: 1.75 }}
-                activeDot={{ r: 5, fill: "#334155", stroke: "#ffffff", strokeWidth: 2 }}
+                isAnimationActive={false}
+                dot={{
+                  r: 3,
+                  fill: "#ffffff",
+                  stroke: "#334155",
+                  strokeWidth: 1.75,
+                }}
+                activeDot={{
+                  r: 5,
+                  fill: "#334155",
+                  stroke: "#ffffff",
+                  strokeWidth: 2,
+                }}
               />
             )}
-          </LineChart>
+          </ComposedChart>
         </ChartContainer>
       </div>
     </section>

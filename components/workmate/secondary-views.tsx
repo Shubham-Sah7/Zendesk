@@ -159,7 +159,7 @@ export function SecondaryView({
           {integrations.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between rounded-lg border border-border bg-card p-5"
+              className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-card"
             >
               <div>
                 <div className="flex items-start justify-between">
@@ -222,7 +222,7 @@ export function SecondaryView({
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-lg border border-border bg-card">
+        <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
           <table className="w-full text-left text-sm">
             <thead className="border-b border-border bg-surface text-xs font-medium text-text-secondary">
               <tr>
@@ -258,7 +258,7 @@ export function SecondaryView({
                   <td className="px-5 py-3.5 text-xs font-medium text-text-primary">
                     {conv.agent}
                   </td>
-                  <td className="px-5 py-3.5 font-mono text-xs text-text-secondary tabular-nums">
+                  <td className="px-5 py-3.5 text-xs text-text-secondary tabular-nums">
                     {conv.responseTime}
                   </td>
                   <td className="px-5 py-3.5">
@@ -361,7 +361,7 @@ export function SecondaryView({
         <UsageAnalyticsChart data={usageData} />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <section className="rounded-lg border border-border bg-card p-5">
+          <section className="rounded-xl border border-border bg-card p-5 shadow-card">
             <h3 className="text-[15px] font-semibold text-text-primary">
               Channel adoption &amp; resolution
             </h3>
@@ -377,7 +377,7 @@ export function SecondaryView({
                       <span className="font-medium text-text-primary">
                         {item.channel}
                       </span>
-                      <span className="font-mono text-text-secondary tabular-nums">
+                      <span className="text-text-secondary tabular-nums">
                         {item.conversations.toLocaleString()} (
                         {item.resolutionRate}% AI resolved)
                       </span>
@@ -394,7 +394,7 @@ export function SecondaryView({
             </div>
           </section>
 
-          <section className="rounded-lg border border-border bg-card p-5">
+          <section className="rounded-xl border border-border bg-card p-5 shadow-card">
             <h3 className="text-[15px] font-semibold text-text-primary">
               Top support topics
             </h3>
@@ -415,7 +415,7 @@ export function SecondaryView({
                       {row.volume} conversations
                     </div>
                   </div>
-                  <span className="rounded-full border border-status-active-border bg-status-active-bg px-2 py-0.5 font-mono text-[11px] font-medium text-status-active tabular-nums">
+                  <span className="rounded-full border border-status-active-border bg-status-active-bg px-2 py-0.5 text-[11px] font-medium text-status-active tabular-nums">
                     {row.aiResolved}% resolved
                   </span>
                 </div>
@@ -439,7 +439,7 @@ export function SecondaryView({
         </p>
       </div>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        <div className="rounded-lg border border-border bg-card p-5">
+        <div className="rounded-xl border border-border bg-card p-5 shadow-card">
           <h3 className="text-sm font-semibold text-text-primary">
             Workspace Identity
           </h3>
@@ -460,7 +460,7 @@ export function SecondaryView({
             </div>
           </dl>
         </div>
-        <div className="rounded-lg border border-border bg-card p-5">
+        <div className="rounded-xl border border-border bg-card p-5 shadow-card">
           <h3 className="text-sm font-semibold text-text-primary">
             Security &amp; Guardrails
           </h3>

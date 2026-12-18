@@ -1,7 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { AlertCircle, CheckCircle2, FileText, Loader2, RefreshCw, Trash2 } from "lucide-react"
+import {
+  AlertCircle,
+  CheckCircle2,
+  FileText,
+  Loader2,
+  RefreshCw,
+  Trash2,
+} from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -50,7 +57,8 @@ export function ManageSourceDialog({
                   {source.name}
                 </DialogTitle>
                 <DialogDescription className="text-xs text-text-tertiary">
-                  {source.type} · {source.documents} documents · {source.lastSynced}
+                  {source.type} · {source.documents} documents ·{" "}
+                  {source.lastSynced}
                 </DialogDescription>
               </div>
             </div>
@@ -111,16 +119,16 @@ export function ManageSourceDialog({
                     <FileText className="size-3.5 text-text-tertiary" />
                     {doc}
                   </span>
-                  <span className="text-[11px] text-text-tertiary">Indexed</span>
+                  <span className="text-[11px] text-text-tertiary">
+                    Indexed
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
 
           <div className="flex items-center justify-between rounded-md border border-border bg-surface px-3.5 py-2.5 text-xs">
-            <span className="text-text-secondary">
-              Sync status diagnostics
-            </span>
+            <span className="text-text-secondary">Sync status diagnostics</span>
             <div className="flex items-center gap-2">
               {!isFailed && (
                 <button

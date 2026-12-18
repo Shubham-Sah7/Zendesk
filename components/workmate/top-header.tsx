@@ -69,7 +69,10 @@ export function TopHeader({
         e.preventDefault()
         searchInputRef.current?.focus()
       }
-      if (e.key === "Escape" && document.activeElement === searchInputRef.current) {
+      if (
+        e.key === "Escape" &&
+        document.activeElement === searchInputRef.current
+      ) {
         setSearchFocused(false)
         searchInputRef.current?.blur()
       }
@@ -101,7 +104,7 @@ export function TopHeader({
     matchingWorkflows.length > 0
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-border bg-background px-6 lg:px-8">
+    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-border bg-canvas px-6 lg:px-8">
       {/* Left: Mobile Trigger + Page Title */}
       <div className="flex items-center gap-3">
         <Button
@@ -255,7 +258,10 @@ export function TopHeader({
               )}
             </Button>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-80 border border-border p-0 shadow-sm">
+          <PopoverContent
+            align="end"
+            className="w-80 border border-border p-0 shadow-sm"
+          >
             <div className="flex items-center justify-between border-b border-border px-3.5 py-2.5">
               <span className="text-xs font-semibold text-text-primary">
                 Notifications
@@ -320,7 +326,10 @@ export function TopHeader({
               <ChevronDown className="size-3.5 text-text-tertiary" />
             </button>
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-52 border border-border shadow-sm">
+          <DropdownMenuContent
+            align="end"
+            className="w-52 border border-border shadow-sm"
+          >
             <DropdownMenuLabel className="font-normal">
               <div className="flex flex-col space-y-0.5">
                 <p className="text-xs font-medium text-text-primary">

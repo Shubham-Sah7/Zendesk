@@ -142,7 +142,10 @@ export function AgentInstructionsView({
     setShowAddInstruction(false)
   }
 
-  function handleAddTopic(kind: "allowedTopics" | "humanTopics", value: string) {
+  function handleAddTopic(
+    kind: "allowedTopics" | "humanTopics",
+    value: string
+  ) {
     const trimmed = value.trim()
     if (!trimmed) return
     onConfigChange((prev) => {
@@ -183,7 +186,9 @@ export function AgentInstructionsView({
       simulatedReply =
         "I don't have permission to access or modify payroll or admin roles. Please submit an authorized request through your department lead."
     } else if (
-      (matchesHumanTopic || lower.includes("lost") || lower.includes("stolen")) &&
+      (matchesHumanTopic ||
+        lower.includes("lost") ||
+        lower.includes("stolen")) &&
       escalateEnabled
     ) {
       simulatedReply =
@@ -281,7 +286,7 @@ export function AgentInstructionsView({
           {/* Section A: Agent Identity */}
           <section
             aria-labelledby="identity-heading"
-            className="rounded-lg border border-border bg-card p-6"
+            className="rounded-xl border border-border bg-card p-6 shadow-card"
           >
             <div className="border-b border-border pb-4">
               <h3
@@ -291,7 +296,8 @@ export function AgentInstructionsView({
                 Agent identity
               </h3>
               <p className="mt-0.5 text-xs text-text-tertiary">
-                Set the assistant&apos;s display name, specialist role, and communication tone.
+                Set the assistant&apos;s display name, specialist role, and
+                communication tone.
               </p>
             </div>
 
@@ -377,7 +383,9 @@ export function AgentInstructionsView({
                               : "border-border-strong bg-background"
                           )}
                         >
-                          {isSelected && <Check className="size-2.5 stroke-[2.5]" />}
+                          {isSelected && (
+                            <Check className="size-2.5 stroke-[2.5]" />
+                          )}
                         </span>
                       </button>
                     )
@@ -390,7 +398,7 @@ export function AgentInstructionsView({
           {/* Section B: Instructions */}
           <section
             aria-labelledby="instructions-editor-heading"
-            className="rounded-lg border border-border bg-card p-6"
+            className="rounded-xl border border-border bg-card p-6 shadow-card"
           >
             <div className="flex flex-col gap-3 border-b border-border pb-4 sm:flex-row sm:items-center sm:justify-between">
               <div>
@@ -401,7 +409,8 @@ export function AgentInstructionsView({
                   Instructions
                 </h3>
                 <p className="mt-0.5 text-xs text-text-tertiary">
-                  Write plain-English guidance explaining how the assistant should help employees.
+                  Write plain-English guidance explaining how the assistant
+                  should help employees.
                 </p>
               </div>
 
@@ -464,9 +473,10 @@ export function AgentInstructionsView({
                 />
                 <div className="mt-2 flex items-center justify-between text-[11.5px] text-text-tertiary">
                   <span>
-                    Instructions guide tone and workflow steps without overriding security guardrails.
+                    Instructions guide tone and workflow steps without
+                    overriding security guardrails.
                   </span>
-                  <span className="shrink-0 font-mono tabular-nums">
+                  <span className="shrink-0 tabular-nums">
                     {config.instructions.length.toLocaleString()} /{" "}
                     {MAX_INSTRUCTIONS_LENGTH.toLocaleString()} characters
                   </span>
@@ -511,7 +521,7 @@ export function AgentInstructionsView({
           {/* Section C: Behaviour Rules */}
           <section
             aria-labelledby="behaviour-rules-heading"
-            className="rounded-lg border border-border bg-card p-6"
+            className="rounded-xl border border-border bg-card p-6 shadow-card"
           >
             <div className="flex items-center justify-between border-b border-border pb-4">
               <div>
@@ -522,10 +532,11 @@ export function AgentInstructionsView({
                   Behaviour rules
                 </h3>
                 <p className="mt-0.5 text-xs text-text-tertiary">
-                  Control how the assistant verifies information, asks follow-ups, and escalates issues.
+                  Control how the assistant verifies information, asks
+                  follow-ups, and escalates issues.
                 </p>
               </div>
-              <span className="font-mono text-xs text-text-tertiary tabular-nums">
+              <span className="text-xs text-text-tertiary tabular-nums">
                 {enabledRulesCount}/{BEHAVIOUR_RULES.length} enabled
               </span>
             </div>
@@ -577,7 +588,7 @@ export function AgentInstructionsView({
           {/* Section D: Agent Boundaries */}
           <section
             aria-labelledby="boundaries-heading"
-            className="rounded-lg border border-border bg-card p-6"
+            className="rounded-xl border border-border bg-card p-6 shadow-card"
           >
             <div className="border-b border-border pb-4">
               <h3
@@ -587,7 +598,8 @@ export function AgentInstructionsView({
                 Agent boundaries
               </h3>
               <p className="mt-0.5 text-xs text-text-tertiary">
-                Separate conversational scope from system-enforced security permissions.
+                Separate conversational scope from system-enforced security
+                permissions.
               </p>
             </div>
 
@@ -612,7 +624,9 @@ export function AgentInstructionsView({
                       <button
                         type="button"
                         aria-label={`Remove ${topic}`}
-                        onClick={() => handleRemoveTopic("allowedTopics", topic)}
+                        onClick={() =>
+                          handleRemoveTopic("allowedTopics", topic)
+                        }
                         className="text-text-tertiary hover:text-text-primary"
                       >
                         <X className="size-3" />
@@ -717,7 +731,9 @@ export function AgentInstructionsView({
                     <strong className="font-medium text-text-primary">
                       Security permissions vs. AI instructions:
                     </strong>{" "}
-                    Instructions shape how the assistant communicates, while restricted permissions below are enforced at the platform level and cannot be bypassed by prompts.
+                    Instructions shape how the assistant communicates, while
+                    restricted permissions below are enforced at the platform
+                    level and cannot be bypassed by prompts.
                   </span>
                 </div>
 
@@ -742,7 +758,7 @@ export function AgentInstructionsView({
           aria-label="Live preview"
           className="lg:sticky lg:top-22 lg:col-span-5"
         >
-          <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
             {/* Top Indicator Strip */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-surface px-5 py-3 text-xs">
               <div className="flex items-center gap-2 text-text-secondary">
@@ -851,7 +867,7 @@ export function AgentInstructionsView({
                         : "General fallback enabled"}
                     </strong>
                   </span>
-                  <span className="font-mono text-[11px] text-text-tertiary tabular-nums">
+                  <span className="text-[11px] text-text-tertiary tabular-nums">
                     {enabledRulesCount} rules active
                   </span>
                 </div>

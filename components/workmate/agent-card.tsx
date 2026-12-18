@@ -51,12 +51,15 @@ export function AgentCard({ agent, onSelect }: AgentCardProps) {
           onSelect(agent)
         }
       }}
-      className="group flex cursor-pointer flex-col justify-between rounded-lg border border-border bg-card p-5 transition-colors outline-none hover:border-border-strong focus-visible:ring-2 focus-visible:ring-ring"
+      className="group flex cursor-pointer flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-card transition-colors outline-none hover:border-border-strong focus-visible:ring-2 focus-visible:ring-ring"
     >
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <AgentAvatar avatarId={agent.avatarId ?? "core-charcoal"} size="md" />
+            <AgentAvatar
+              avatarId={agent.avatarId ?? "core-charcoal"}
+              size="md"
+            />
             <div>
               <h3 className="text-[14px] leading-snug font-semibold text-text-primary group-hover:text-primary">
                 {agent.name}

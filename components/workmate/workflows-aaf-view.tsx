@@ -33,14 +33,39 @@ const STEP_TYPE_META: Record<
   {
     label: string
     icon: React.ComponentType<{ className?: string }>
+    chip: string
   }
 > = {
-  trigger: { label: "Trigger", icon: Zap },
-  collect: { label: "Collect input", icon: ClipboardList },
-  condition: { label: "Condition", icon: GitBranch },
-  approval: { label: "Approval", icon: UserCheck },
-  action: { label: "System action", icon: Plug },
-  reply: { label: "Reply", icon: MessageSquare },
+  trigger: {
+    label: "Trigger",
+    icon: Zap,
+    chip: "border-blue-200 bg-blue-50 text-blue-600",
+  },
+  collect: {
+    label: "Collect input",
+    icon: ClipboardList,
+    chip: "border-violet-200 bg-violet-50 text-violet-600",
+  },
+  condition: {
+    label: "Condition",
+    icon: GitBranch,
+    chip: "border-amber-200 bg-amber-50 text-amber-700",
+  },
+  approval: {
+    label: "Approval",
+    icon: UserCheck,
+    chip: "border-teal-200 bg-teal-50 text-teal-700",
+  },
+  action: {
+    label: "System action",
+    icon: Plug,
+    chip: "border-emerald-200 bg-emerald-50 text-emerald-700",
+  },
+  reply: {
+    label: "Reply",
+    icon: MessageSquare,
+    chip: "border-slate-200 bg-slate-50 text-slate-600",
+  },
 }
 
 const CONNECTOR_OPTIONS = [
@@ -65,9 +90,7 @@ export function WorkflowsAafView({
   onFlowsChange,
   onPublishFlow,
 }: WorkflowsAafViewProps) {
-  const [selectedFlowId, setSelectedFlowId] = React.useState(
-    flows[0]?.id ?? ""
-  )
+  const [selectedFlowId, setSelectedFlowId] = React.useState(flows[0]?.id ?? "")
   const [selectedStepId, setSelectedStepId] = React.useState(
     flows[0]?.steps[0]?.id ?? ""
   )
@@ -85,8 +108,7 @@ export function WorkflowsAafView({
     }
   }, [])
 
-  const activeFlow =
-    flows.find((f) => f.id === selectedFlowId) ?? flows[0]
+  const activeFlow = flows.find((f) => f.id === selectedFlowId) ?? flows[0]
   const activeStep =
     activeFlow?.steps.find((s) => s.id === selectedStepId) ??
     activeFlow?.steps[0]
@@ -137,10 +159,7 @@ export function WorkflowsAafView({
     toast.success(`Created "${newFlow.name}"`)
   }
 
-  function handleUpdateStep(
-    stepId: string,
-    updates: Partial<ActionFlowStep>
-  ) {
+  function handleUpdateStep(stepId: string, updates: Partial<ActionFlowStep>) {
     if (!activeFlow) return
     onFlowsChange((prev) =>
       prev.map((flow) => {
@@ -197,15 +216,20 @@ export function WorkflowsAafView({
 
     const steps = activeFlow.steps
     steps.forEach((step, index) => {
-      const timerId = window.setTimeout(() => {
-        setPassedStepIds((prev) => [...prev, step.id])
-        if (index + 1 < steps.length) {
-          setTestingStepIdx(index + 1)
-        } else {
-          setTestingStepIdx(null)
-          toast.success(`"${activeFlow.name}" completed all ${steps.length} steps`)
-        }
-      }, (index + 1) * 450)
+      const timerId = window.setTimeout(
+        () => {
+          setPassedStepIds((prev) => [...prev, step.id])
+          if (index + 1 < steps.length) {
+            setTestingStepIdx(index + 1)
+          } else {
+            setTestingStepIdx(null)
+            toast.success(
+              `"${activeFlow.name}" completed all ${steps.length} steps`
+            )
+          }
+        },
+        (index + 1) * 450
+      )
       timersRef.current.push(timerId)
     })
   }
@@ -238,7 +262,8 @@ export function WorkflowsAafView({
             Advanced Action Flows
           </h2>
           <p className="mt-1 text-sm text-text-secondary">
-            Design no-code approvals, data collection, and system integrations executed by AI agents.
+            Design no-code approvals, data collection, and system integrations
+            executed by AI agents.
           </p>
         </div>
         <Button
@@ -254,7 +279,7 @@ export function WorkflowsAafView({
       {/* Three-Pane AAF Workspace */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
         {/* Left: Flows Library */}
-        <aside className="rounded-lg border border-border bg-card lg:col-span-4">
+        <aside className="rounded-xl border border-border bg-card shadow-card lg:col-span-4">
           <div className="border-b border-border px-4 py-3.5">
             <h3 className="text-sm font-semibold text-text-primary">
               Action flow library
@@ -306,7 +331,7 @@ export function WorkflowsAafView({
 
                   <div className="mt-1 flex items-center justify-between text-[11px] text-text-tertiary">
                     <span>{flow.agent}</span>
-                    <span className="font-mono tabular-nums">
+                    <span className="tabular-nums">
                       {flow.steps.length} steps · {flow.runs7d} runs
                     </span>
                   </div>
@@ -319,7 +344,7 @@ export function WorkflowsAafView({
         {/* Center: Visual Step Pipeline */}
         <section
           aria-label="Action flow step builder"
-          className="rounded-lg border border-border bg-card lg:col-span-5"
+          className="rounded-xl border border-border bg-card shadow-card lg:col-span-5"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-5 py-3.5">
             <div className="min-w-0">
@@ -339,7 +364,8 @@ export function WorkflowsAafView({
                 </span>
               </div>
               <p className="text-[11px] text-text-tertiary">
-                Assigned to {activeFlow.agent} · Avg execution {activeFlow.avgDuration}
+                Assigned to {activeFlow.agent} · Avg execution{" "}
+                {activeFlow.avgDuration}
               </p>
             </div>
 
@@ -371,7 +397,7 @@ export function WorkflowsAafView({
             </div>
           </div>
 
-          <div className="p-5">
+          <div className="bg-[radial-gradient(circle,#d4d8de_1px,transparent_1px)] [background-size:16px_16px] p-5">
             <div className="flex flex-col items-stretch">
               {activeFlow.steps.map((step, index) => {
                 const meta = STEP_TYPE_META[step.type]
@@ -388,17 +414,15 @@ export function WorkflowsAafView({
                       className={cn(
                         "flex w-full items-start justify-between gap-3 rounded-lg border p-3.5 text-left transition-colors",
                         isSelected
-                          ? "border-primary bg-primary-subtle/40 ring-1 ring-primary"
-                          : "border-border bg-background hover:border-border-strong hover:bg-surface/50"
+                          ? "border-primary bg-card shadow-card ring-3 ring-primary/15"
+                          : "border-border bg-card shadow-card hover:border-border-strong hover:shadow-card-hover"
                       )}
                     >
                       <div className="flex items-start gap-3">
                         <div
                           className={cn(
                             "flex size-8 shrink-0 items-center justify-center rounded-md border",
-                            isSelected
-                              ? "border-primary/25 bg-card text-primary"
-                              : "border-border bg-surface text-text-secondary"
+                            meta.chip
                           )}
                         >
                           <Icon className="size-4 stroke-[1.75]" />
@@ -408,7 +432,7 @@ export function WorkflowsAafView({
                             <span className="text-[10.5px] font-semibold tracking-wide text-text-tertiary uppercase">
                               {index + 1}. {meta.label}
                             </span>
-                            <span className="rounded border border-border bg-surface px-1.5 py-0.2 text-[10.5px] text-text-secondary">
+                            <span className="py-0.2 rounded border border-border bg-surface px-1.5 text-[10.5px] text-text-secondary">
                               {step.connector}
                             </span>
                           </div>
@@ -461,7 +485,7 @@ export function WorkflowsAafView({
         </section>
 
         {/* Right: Step Inspector */}
-        <aside className="rounded-lg border border-border bg-card p-5 lg:col-span-3">
+        <aside className="rounded-xl border border-border bg-card p-5 shadow-card lg:col-span-3">
           {activeStep ? (
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-border pb-3">
@@ -473,16 +497,17 @@ export function WorkflowsAafView({
                     Configure selected node behavior
                   </p>
                 </div>
-                {activeStep.type !== "trigger" && activeFlow.steps.length > 1 && (
-                  <button
-                    type="button"
-                    aria-label="Delete step"
-                    onClick={() => handleRemoveStep(activeStep.id)}
-                    className="rounded p-1 text-text-tertiary hover:bg-status-failed-bg hover:text-status-failed"
-                  >
-                    <Trash2 className="size-3.5" />
-                  </button>
-                )}
+                {activeStep.type !== "trigger" &&
+                  activeFlow.steps.length > 1 && (
+                    <button
+                      type="button"
+                      aria-label="Delete step"
+                      onClick={() => handleRemoveStep(activeStep.id)}
+                      className="rounded p-1 text-text-tertiary hover:bg-status-failed-bg hover:text-status-failed"
+                    >
+                      <Trash2 className="size-3.5" />
+                    </button>
+                  )}
               </div>
 
               <div className="space-y-1.5">
@@ -517,15 +542,15 @@ export function WorkflowsAafView({
                       type: e.target.value as ActionFlowStepType,
                     })
                   }
-                  className="h-8.5 w-full rounded-md border border-border bg-background px-2.5 text-xs text-text-primary outline-none focus:border-primary"
+                  className="wm-select h-8.5 w-full rounded-md border border-border bg-background px-2.5 text-xs text-text-primary shadow-xs outline-none focus:border-primary focus:ring-3 focus:ring-primary/15"
                 >
-                  {(
-                    Object.keys(STEP_TYPE_META) as ActionFlowStepType[]
-                  ).map((key) => (
-                    <option key={key} value={key}>
-                      {STEP_TYPE_META[key].label}
-                    </option>
-                  ))}
+                  {(Object.keys(STEP_TYPE_META) as ActionFlowStepType[]).map(
+                    (key) => (
+                      <option key={key} value={key}>
+                        {STEP_TYPE_META[key].label}
+                      </option>
+                    )
+                  )}
                 </select>
               </div>
 
@@ -544,7 +569,7 @@ export function WorkflowsAafView({
                       connector: e.target.value,
                     })
                   }
-                  className="h-8.5 w-full rounded-md border border-border bg-background px-2.5 text-xs text-text-primary outline-none focus:border-primary"
+                  className="wm-select h-8.5 w-full rounded-md border border-border bg-background px-2.5 text-xs text-text-primary shadow-xs outline-none focus:border-primary focus:ring-3 focus:ring-primary/15"
                 >
                   {CONNECTOR_OPTIONS.map((conn) => (
                     <option key={conn} value={conn}>

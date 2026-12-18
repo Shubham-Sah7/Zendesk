@@ -133,7 +133,7 @@ export function DeployChannelsView({
         <div className="flex items-center gap-3 self-start">
           <div className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-3 py-1.5 text-xs">
             <span className="text-text-tertiary">Active endpoints:</span>
-            <span className="font-mono font-semibold text-text-primary tabular-nums">
+            <span className="font-semibold text-text-primary tabular-nums">
               {activeChannelCount}
             </span>
           </div>
@@ -153,7 +153,7 @@ export function DeployChannelsView({
         {/* Left Column — Channel Configurations */}
         <div className="space-y-6 lg:col-span-7">
           {/* Slack Deployment */}
-          <section className="rounded-lg border border-border bg-card p-6">
+          <section className="rounded-xl border border-border bg-card p-6 shadow-card">
             <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
               <div className="flex items-center gap-3">
                 <SlackLogo />
@@ -281,7 +281,7 @@ export function DeployChannelsView({
           </section>
 
           {/* Microsoft Teams Deployment */}
-          <section className="rounded-lg border border-border bg-card p-6">
+          <section className="rounded-xl border border-border bg-card p-6 shadow-card">
             <div className="flex items-start justify-between gap-4 border-b border-border pb-4">
               <div className="flex items-center gap-3">
                 <TeamsLogo />
@@ -384,7 +384,7 @@ export function DeployChannelsView({
           </section>
 
           {/* Employee Web Portal */}
-          <section className="flex items-center justify-between rounded-lg border border-border bg-card px-6 py-4">
+          <section className="flex items-center justify-between rounded-xl border border-border bg-card px-6 py-4 shadow-card">
             <div className="flex items-center gap-3">
               <div className="flex size-9 items-center justify-center rounded-md border border-border bg-surface text-text-secondary">
                 <Globe className="size-4.5" />
@@ -413,7 +413,7 @@ export function DeployChannelsView({
 
         {/* Right Column — Channel Preview */}
         <aside className="lg:sticky lg:top-22 lg:col-span-5">
-          <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
             <div className="flex items-center justify-between border-b border-border bg-surface px-4 py-3">
               <span className="text-xs font-semibold text-text-primary">
                 Channel preview

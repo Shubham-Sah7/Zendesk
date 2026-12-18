@@ -66,7 +66,9 @@ function SyncStatusBadge({ status }: { status: KnowledgeSyncStatus }) {
           "border-status-failed-border bg-status-failed-bg text-status-failed"
       )}
     >
-      {status === "Synced" && <span className="size-1.5 rounded-full bg-status-active" />}
+      {status === "Synced" && (
+        <span className="size-1.5 rounded-full bg-status-active" />
+      )}
       {status === "Syncing" && <Loader2 className="size-3 animate-spin" />}
       {status === "Failed" && <AlertCircle className="size-3" />}
       {status}
@@ -100,8 +102,7 @@ export function KnowledgeSourcesView({
   const sources = controlledSources ?? internalSources
   const setSources = onSourcesChange ?? setInternalSources
   const permissionMode = controlledPermissionMode ?? internalPermissionMode
-  const setPermissionMode =
-    onPermissionModeChange ?? setInternalPermissionMode
+  const setPermissionMode = onPermissionModeChange ?? setInternalPermissionMode
   const allowedSourceIds = controlledAllowedIds ?? internalAllowedIds
   const setAllowedSourceIds = onAllowedSourceIdsChange ?? setInternalAllowedIds
 
@@ -280,8 +281,7 @@ export function KnowledgeSourcesView({
     const matching = sources.filter((s) => s.integrationId === integration.id)
     if (matching.length === 0) {
       return {
-        label:
-          integration.id === "upload-files" ? "Ready" : "Not connected",
+        label: integration.id === "upload-files" ? "Ready" : "Not connected",
         count: 0,
       }
     }
@@ -326,7 +326,8 @@ export function KnowledgeSourcesView({
             Connect knowledge sources
           </h2>
           <p className="mt-1 text-sm text-text-secondary">
-            Give your AI agent access to company information so it can answer employee questions.
+            Give your AI agent access to company information so it can answer
+            employee questions.
           </p>
         </div>
 
@@ -370,7 +371,9 @@ export function KnowledgeSourcesView({
                 ? `${syncingCount} syncing`
                 : "Healthy"
           }
-          deltaTone={failedCount === 0 && syncingCount === 0 ? "positive" : "neutral"}
+          deltaTone={
+            failedCount === 0 && syncingCount === 0 ? "positive" : "neutral"
+          }
           meta="Active company repositories & uploads"
           icon={<Database className="size-4 stroke-[1.75]" />}
         />
@@ -403,7 +406,8 @@ export function KnowledgeSourcesView({
               Add knowledge sources
             </h3>
             <p className="mt-0.5 text-xs text-text-tertiary">
-              Connect cloud repositories, import company URLs, or upload policy documents.
+              Connect cloud repositories, import company URLs, or upload policy
+              documents.
             </p>
           </div>
         </div>
@@ -415,7 +419,7 @@ export function KnowledgeSourcesView({
             return (
               <div
                 key={integration.id}
-                className="flex flex-col justify-between rounded-lg border border-border bg-card p-5 transition-colors hover:border-border-strong"
+                className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-card transition-colors hover:border-border-strong"
               >
                 <div>
                   <div className="flex items-start justify-between gap-3">
@@ -486,7 +490,7 @@ export function KnowledgeSourcesView({
       {/* 4. Connected Sources Table */}
       <section
         aria-labelledby="connected-sources-heading"
-        className="overflow-hidden rounded-lg border border-border bg-card"
+        className="overflow-hidden rounded-xl border border-border bg-card shadow-card"
       >
         <div className="flex flex-col gap-3 border-b border-border px-5 py-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
@@ -497,7 +501,8 @@ export function KnowledgeSourcesView({
               Connected sources
             </h3>
             <p className="mt-0.5 text-xs text-text-tertiary">
-              Monitor sync status, indexed document counts, and manage source connections.
+              Monitor sync status, indexed document counts, and manage source
+              connections.
             </p>
           </div>
 
@@ -668,7 +673,7 @@ export function KnowledgeSourcesView({
                     <td className="px-5 py-3.5 text-[13px] text-text-secondary">
                       {source.type}
                     </td>
-                    <td className="px-5 py-3.5 font-mono text-xs text-text-primary tabular-nums">
+                    <td className="px-5 py-3.5 text-xs text-text-primary tabular-nums">
                       {source.documents} documents
                     </td>
                     <td className="px-5 py-3.5">
@@ -715,7 +720,7 @@ export function KnowledgeSourcesView({
       {/* 5. Knowledge Permissions */}
       <section
         aria-labelledby="permissions-heading"
-        className="rounded-lg border border-border bg-card p-6"
+        className="rounded-xl border border-border bg-card p-6 shadow-card"
       >
         <div className="border-b border-border pb-4">
           <h3
@@ -725,7 +730,8 @@ export function KnowledgeSourcesView({
             Knowledge permissions
           </h3>
           <p className="mt-0.5 text-xs text-text-tertiary">
-            Control which connected knowledge repositories {agentName} can use when generating answers.
+            Control which connected knowledge repositories {agentName} can use
+            when generating answers.
           </p>
         </div>
 
@@ -794,7 +800,7 @@ export function KnowledgeSourcesView({
               <span className="font-medium text-text-primary">
                 Approved sources for {agentName}
               </span>
-              <span className="font-mono text-text-tertiary tabular-nums">
+              <span className="text-text-tertiary tabular-nums">
                 {allowedSourceIds.length}/{sources.length} selected
               </span>
             </div>
@@ -845,7 +851,10 @@ export function KnowledgeSourcesView({
             <span className="font-medium text-text-primary">
               Employee access permissions must be respected.
             </span>{" "}
-            WorkMate AI automatically honors source-level permissions from Google Drive, Notion, and Confluence. Employees will never see answers derived from restricted documents they are not authorized to access.
+            WorkMate AI automatically honors source-level permissions from
+            Google Drive, Notion, and Confluence. Employees will never see
+            answers derived from restricted documents they are not authorized to
+            access.
           </div>
         </div>
       </section>

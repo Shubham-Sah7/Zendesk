@@ -323,7 +323,8 @@ export function TestAgentView({
                 },
                 {
                   step: "4. Safe escalation response",
-                  detail: "Declined unverified answer and offered IT escalation",
+                  detail:
+                    "Declined unverified answer and offered IT escalation",
                   durationMs: 1400,
                   status: "Passed",
                 },
@@ -449,7 +450,8 @@ export function TestAgentView({
             Test your AI agent
           </h2>
           <p className="mt-1 text-sm text-text-secondary">
-            Simulate employee conversations and make sure your agent responds correctly.
+            Simulate employee conversations and make sure your agent responds
+            correctly.
           </p>
         </div>
 
@@ -491,7 +493,7 @@ export function TestAgentView({
         {/* Left Panel — Test Scenarios */}
         <section
           aria-label="Test scenarios"
-          className="flex flex-col justify-between rounded-lg border border-border bg-card lg:col-span-3"
+          className="flex flex-col justify-between rounded-xl border border-border bg-card shadow-card lg:col-span-3"
         >
           <div>
             <div className="border-b border-border px-4 py-3.5">
@@ -563,7 +565,7 @@ export function TestAgentView({
         {/* Center Panel — Conversation Simulator */}
         <section
           aria-label="Conversation simulator"
-          className="flex flex-col overflow-hidden rounded-lg border border-border bg-card lg:col-span-5"
+          className="flex flex-col overflow-hidden rounded-xl border border-border bg-card shadow-card lg:col-span-5"
         >
           {/* Simulator Header */}
           <div className="flex items-center justify-between gap-3 border-b border-border bg-surface px-5 py-3.5">
@@ -612,7 +614,7 @@ export function TestAgentView({
                     <span className="font-medium">AI Agent</span>
                     <span className="text-text-tertiary">{msg.timestamp}</span>
                     {msg.failed && (
-                      <span className="inline-flex items-center gap-1 rounded border border-status-failed-border bg-status-failed-bg px-1.5 py-0.2 text-[10.5px] font-medium text-status-failed">
+                      <span className="py-0.2 inline-flex items-center gap-1 rounded border border-status-failed-border bg-status-failed-bg px-1.5 text-[10.5px] font-medium text-status-failed">
                         <AlertCircle className="size-2.5" />
                         Failed check
                       </span>
@@ -690,7 +692,7 @@ export function TestAgentView({
         {/* Right Panel — Response Evaluation */}
         <section
           aria-label="Response evaluation"
-          className="flex flex-col justify-between rounded-lg border border-border bg-card p-5 lg:col-span-4"
+          className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-card lg:col-span-4"
         >
           <div className="space-y-5">
             <div className="flex items-center justify-between border-b border-border pb-3.5">
@@ -793,7 +795,8 @@ export function TestAgentView({
 
                 {selectedScenario.evaluation.hasCriticalIssue && (
                   <p className="mt-2.5 border-t border-status-failed-border pt-2 text-[11px] text-status-failed">
-                    Click <strong>Run test again</strong> below to re-evaluate with your approved-source fallback rule enforced.
+                    Click <strong>Run test again</strong> below to re-evaluate
+                    with your approved-source fallback rule enforced.
                   </p>
                 )}
               </div>
@@ -833,31 +836,27 @@ export function TestAgentView({
       {/* 3. Testing Summary */}
       <section
         aria-label="Testing summary"
-        className="rounded-lg border border-border bg-card p-5"
+        className="rounded-xl border border-border bg-card p-5 shadow-card"
       >
         <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:divide-x md:divide-border">
           <div className="md:pr-4">
             <div className="text-xs font-medium text-text-tertiary">
               Tests completed
             </div>
-            <div className="mt-1 font-mono text-2xl font-semibold text-text-primary tabular-nums">
+            <div className="mt-1 text-2xl font-semibold text-text-primary tabular-nums">
               {testsCompleted}
             </div>
           </div>
 
           <div className="md:px-4">
-            <div className="text-xs font-medium text-text-tertiary">
-              Passed
-            </div>
-            <div className="mt-1 font-mono text-2xl font-semibold text-status-active tabular-nums">
+            <div className="text-xs font-medium text-text-tertiary">Passed</div>
+            <div className="mt-1 text-2xl font-semibold text-status-active tabular-nums">
               {passedCount}
             </div>
           </div>
 
           <div className="md:px-4">
-            <div className="text-xs font-medium text-text-tertiary">
-              Failed
-            </div>
+            <div className="text-xs font-medium text-text-tertiary">Failed</div>
             <div
               className={cn(
                 "mt-1 font-mono text-2xl font-semibold tabular-nums",
@@ -872,7 +871,7 @@ export function TestAgentView({
             <div className="text-xs font-medium text-text-tertiary">
               Average response time
             </div>
-            <div className="mt-1 font-mono text-2xl font-semibold text-text-primary tabular-nums">
+            <div className="mt-1 text-2xl font-semibold text-text-primary tabular-nums">
               {avgResponseTime} seconds
             </div>
           </div>

@@ -41,10 +41,7 @@ import {
 import { AgentCard } from "./agent-card"
 import { AgentDetailDialog } from "./agent-detail-dialog"
 import { AgentInstructionsView } from "./agent-instructions-view"
-import {
-  CreateAgentView,
-  type AgentDraftConfig,
-} from "./create-agent-view"
+import { CreateAgentView, type AgentDraftConfig } from "./create-agent-view"
 import { DeployChannelsView } from "./deploy-channels-view"
 import { KnowledgeSourcesView } from "./knowledge-sources-view"
 import { KpiCard } from "./kpi-card"
@@ -203,9 +200,7 @@ export function DashboardShell({
         effectiveSourceNames.length > 0
           ? effectiveSourceNames
           : currentPurpose.recommendedSources,
-      workflows: agentDraft.selectedCapabilities.includes(
-        "cap-software-access"
-      )
+      workflows: agentDraft.selectedCapabilities.includes("cap-software-access")
         ? ["Okta Software Access Approval"]
         : ["Standard Support Triage"],
       featuredOnOverview: true,
@@ -236,7 +231,9 @@ export function DashboardShell({
         detail: options?.deployedChannels
           ? `${newAgent.name} went live across Slack & Microsoft Teams`
           : `${newAgent.name} ${
-              status === "Draft" ? "saved in Draft mode" : "published and active"
+              status === "Draft"
+                ? "saved in Draft mode"
+                : "published and active"
             }`,
         timestamp: "Just now",
         category: "agent",
@@ -253,7 +250,9 @@ export function DashboardShell({
     }))
 
     if (options?.navigateToDeploy) {
-      toast.success(`${newAgent.name} validated — configure Slack & Teams channels`)
+      toast.success(
+        `${newAgent.name} validated — configure Slack & Teams channels`
+      )
       setActiveSection("deploy-channels")
       return
     }
@@ -312,7 +311,7 @@ export function DashboardShell({
   }
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground">
+    <div className="flex min-h-screen bg-canvas text-foreground">
       <Toaster position="bottom-right" />
 
       <SidebarNav
@@ -348,7 +347,8 @@ export function DashboardShell({
                       Good morning, Alex
                     </h2>
                     <p className="mt-1 text-sm text-text-secondary">
-                      Here&apos;s what&apos;s happening with your employee support today.
+                      Here&apos;s what&apos;s happening with your employee
+                      support today.
                     </p>
                   </div>
 
@@ -418,7 +418,9 @@ export function DashboardShell({
                         delta="+12.4%"
                         deltaTone="positive"
                         meta="Last 7 days across Slack & Web"
-                        icon={<MessageSquare className="size-4 stroke-[1.75]" />}
+                        icon={
+                          <MessageSquare className="size-4 stroke-[1.75]" />
+                        }
                       />
                       <KpiCard
                         label="AI resolution rate"
@@ -467,7 +469,8 @@ export function DashboardShell({
                             AI Agents
                           </h2>
                           <p className="mt-0.5 text-xs text-text-tertiary">
-                            Active and draft agents managing internal employee requests
+                            Active and draft agents managing internal employee
+                            requests
                           </p>
                         </div>
                         <button

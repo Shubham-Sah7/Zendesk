@@ -65,7 +65,7 @@ export function AgentDetailDialog({
                 <MessageSquare className="size-3" />
                 Conversations
               </div>
-              <div className="mt-1 font-mono text-base font-semibold text-text-primary tabular-nums">
+              <div className="mt-1 text-base font-semibold text-text-primary tabular-nums">
                 {agent.conversations.toLocaleString()}
               </div>
             </div>
@@ -73,7 +73,7 @@ export function AgentDetailDialog({
               <div className="text-[11px] text-text-tertiary">
                 Resolution rate
               </div>
-              <div className="mt-1 font-mono text-base font-semibold text-text-primary tabular-nums">
+              <div className="mt-1 text-base font-semibold text-text-primary tabular-nums">
                 {agent.resolutionRate}%
               </div>
             </div>

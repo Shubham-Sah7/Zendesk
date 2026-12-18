@@ -3,7 +3,11 @@
 import * as React from "react"
 import { BookOpen, Cpu, GitBranch } from "lucide-react"
 
-import type { ActivityCategory, ActivityEvent, NavSectionId } from "@/lib/workmate-data"
+import type {
+  ActivityCategory,
+  ActivityEvent,
+  NavSectionId,
+} from "@/lib/workmate-data"
 
 const ACTIVITY_ICONS: Record<
   ActivityCategory,
@@ -19,11 +23,14 @@ interface RecentActivityProps {
   onNavigate?: (section: NavSectionId) => void
 }
 
-export function RecentActivity({ activities, onNavigate }: RecentActivityProps) {
+export function RecentActivity({
+  activities,
+  onNavigate,
+}: RecentActivityProps) {
   return (
     <section
       aria-label="Recent activity"
-      className="flex h-full flex-col justify-between rounded-lg border border-border bg-card"
+      className="flex h-full flex-col justify-between rounded-xl border border-border bg-card shadow-card"
     >
       <div>
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
@@ -50,7 +57,10 @@ export function RecentActivity({ activities, onNavigate }: RecentActivityProps) 
           {activities.slice(0, 4).map((activity) => {
             const Icon = ACTIVITY_ICONS[activity.category]
             return (
-              <li key={activity.id} className="flex items-start gap-3 px-5 py-3.5">
+              <li
+                key={activity.id}
+                className="flex items-start gap-3 px-5 py-3.5"
+              >
                 <div className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-surface text-text-secondary">
                   <Icon className="size-3.5 stroke-[1.75]" />
                 </div>

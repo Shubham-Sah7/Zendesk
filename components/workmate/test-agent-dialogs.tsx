@@ -48,7 +48,8 @@ export function CreateCustomTestDialog({
             Create custom test
           </DialogTitle>
           <DialogDescription className="text-xs text-text-secondary">
-            Add an employee question to verify how your AI agent handles edge cases.
+            Add an employee question to verify how your AI agent handles edge
+            cases.
           </DialogDescription>
         </DialogHeader>
 
@@ -135,7 +136,8 @@ export function ExecutionDetailsDialog({
             Execution details — {scenario.title}
           </DialogTitle>
           <DialogDescription className="text-xs text-text-secondary">
-            Step-by-step evaluation trace, knowledge retrieval, and guardrail checks.
+            Step-by-step evaluation trace, knowledge retrieval, and guardrail
+            checks.
           </DialogDescription>
         </DialogHeader>
 
@@ -143,7 +145,7 @@ export function ExecutionDetailsDialog({
           <div className="grid grid-cols-3 gap-3 rounded-lg border border-border bg-surface p-3 text-xs">
             <div>
               <div className="text-text-tertiary">Total latency</div>
-              <div className="mt-0.5 font-mono font-semibold text-text-primary tabular-nums">
+              <div className="mt-0.5 font-semibold text-text-primary tabular-nums">
                 {(totalMs / 1000).toFixed(2)}s
               </div>
             </div>
@@ -180,7 +182,7 @@ export function ExecutionDetailsDialog({
                     <p className="mt-0.5 text-text-secondary">{trace.detail}</p>
                   </div>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-text-tertiary tabular-nums">
+                <span className="inline-flex shrink-0 items-center gap-1 text-[11px] text-text-tertiary tabular-nums">
                   <Clock className="size-3" />
                   {trace.durationMs}ms
                 </span>

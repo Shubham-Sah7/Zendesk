@@ -1,12 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  ArrowRight,
-  Check,
-  Clock,
-  SlidersHorizontal,
-} from "lucide-react"
+import { ArrowRight, Check, Clock, SlidersHorizontal } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -87,7 +82,7 @@ export function TrialOnboardingPanel({
       {/* Trial Activation Progress */}
       <section
         aria-label="Trial activation checklist"
-        className="rounded-lg border border-border bg-card"
+        className="rounded-xl border border-border bg-card shadow-card"
       >
         <div className="flex flex-col gap-3 border-b border-border px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -109,7 +104,7 @@ export function TrialOnboardingPanel({
             <div className="w-36">
               <div className="flex items-center justify-between text-[11.5px] font-medium text-text-secondary">
                 <span>Setup progress</span>
-                <span className="font-mono text-text-primary tabular-nums">
+                <span className="text-text-primary tabular-nums">
                   {completedCount}/{steps.length}
                 </span>
               </div>
@@ -141,7 +136,11 @@ export function TrialOnboardingPanel({
                       : "border-border-strong bg-background text-text-secondary"
                   )}
                 >
-                  {step.done ? <Check className="size-3 stroke-[2.5]" /> : index + 1}
+                  {step.done ? (
+                    <Check className="size-3 stroke-[2.5]" />
+                  ) : (
+                    index + 1
+                  )}
                 </span>
                 <div>
                   <div
@@ -184,7 +183,8 @@ export function TrialOnboardingPanel({
               Quick-start AI agent templates
             </h3>
             <p className="mt-0.5 text-xs text-text-tertiary">
-              Launch a preconfigured internal support agent with built-in instructions and workflows.
+              Launch a preconfigured internal support agent with built-in
+              instructions and workflows.
             </p>
           </div>
         </div>
@@ -193,7 +193,7 @@ export function TrialOnboardingPanel({
           {STARTER_AGENT_TEMPLATES.map((tpl) => (
             <div
               key={tpl.id}
-              className="flex flex-col justify-between rounded-lg border border-border bg-card p-5 transition-colors hover:border-border-strong"
+              className="flex flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-card transition-colors hover:border-border-strong"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">

@@ -20,7 +20,10 @@ import {
   type WorkspaceViewId,
 } from "@/lib/workmate-data"
 
-const NAV_ICONS: Record<NavSectionId, React.ComponentType<{ className?: string }>> = {
+const NAV_ICONS: Record<
+  NavSectionId,
+  React.ComponentType<{ className?: string }>
+> = {
   overview: LayoutDashboard,
   "ai-agents": Cpu,
   "knowledge-sources": BookOpen,
@@ -73,7 +76,10 @@ export function SidebarNav({
       </div>
 
       {/* Navigation Links */}
-      <nav aria-label="Main Navigation" className="flex-1 space-y-0.5 px-3 py-4">
+      <nav
+        aria-label="Main Navigation"
+        className="flex-1 space-y-0.5 px-3 py-4"
+      >
         <div className="px-2.5 pb-2 text-[11px] font-medium tracking-wider text-text-tertiary uppercase">
           Workspace
         </div>
@@ -154,7 +160,7 @@ export function SidebarNav({
   return (
     <>
       {/* Desktop Fixed Rail */}
-      <aside className="hidden w-60 shrink-0 border-r border-sidebar-border lg:block">
+      <aside className="hidden w-60 shrink-0 border-r border-sidebar-border bg-sidebar lg:block">
         <div className="sticky top-0 h-screen">{navContent}</div>
       </aside>
 

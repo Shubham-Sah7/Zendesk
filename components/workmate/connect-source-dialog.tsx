@@ -46,7 +46,9 @@ export function ConnectSourceDialog({
   const [selectedFolder, setSelectedFolder] = React.useState(
     integration?.sampleOptions?.[0]?.label ?? ""
   )
-  const [websiteUrl, setWebsiteUrl] = React.useState("https://help.acmecorp.com")
+  const [websiteUrl, setWebsiteUrl] = React.useState(
+    "https://help.acmecorp.com"
+  )
   const [crawlMode, setCrawlMode] = React.useState<"single" | "subpages">(
     "subpages"
   )
@@ -126,9 +128,7 @@ export function ConnectSourceDialog({
       const simulateFailure =
         trimmed.toLowerCase().includes("error") ||
         trimmed.toLowerCase().includes("fail")
-      const cleanHost = trimmed
-        .replace(/^https?:\/\//, "")
-        .replace(/\/.*$/, "")
+      const cleanHost = trimmed.replace(/^https?:\/\//, "").replace(/\/.*$/, "")
 
       onConnectSource(
         {
@@ -218,11 +218,13 @@ export function ConnectSourceDialog({
                               : "border-border-strong bg-background"
                           )}
                         >
-                          {isSelected && <Check className="size-2.5 stroke-[2.5]" />}
+                          {isSelected && (
+                            <Check className="size-2.5 stroke-[2.5]" />
+                          )}
                         </span>
                         {option.label}
                       </span>
-                      <span className="font-mono text-[11px] text-text-tertiary tabular-nums">
+                      <span className="text-[11px] text-text-tertiary tabular-nums">
                         {option.docCount} docs
                       </span>
                     </button>

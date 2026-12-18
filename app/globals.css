@@ -12,6 +12,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
+  --color-canvas: var(--canvas);
+  --shadow-card: 0 1px 2px 0 rgb(16 24 40 / 0.04), 0 1px 3px 0 rgb(16 24 40 / 0.05);
+  --shadow-card-hover: 0 2px 4px -1px rgb(16 24 40 / 0.06), 0 6px 14px -4px rgb(16 24 40 / 0.08);
   --color-surface-hover: var(--surface-hover);
 
   --color-card: var(--card);
@@ -81,6 +84,7 @@
   /* Core Surfaces */
   --background: #ffffff;
   --foreground: #18181b;
+  --canvas: #f3f4f6;
   --surface: #f8f9fb;
   --surface-hover: #f1f3f6;
 
@@ -106,7 +110,7 @@
   --destructive: #dc2626;
 
   /* Hairline Borders */
-  --border: #e5e7eb;
+  --border: #e6e8ec;
   --border-strong: #d1d5db;
   --input: #e5e7eb;
   --ring: #2563eb;
@@ -140,7 +144,7 @@
   --radius: 0.5rem;
 
   /* Sidebar Surface */
-  --sidebar: #f9fafb;
+  --sidebar: #ffffff;
   --sidebar-foreground: #18181b;
   --sidebar-primary: #2563eb;
   --sidebar-primary-foreground: #ffffff;
@@ -164,4 +168,14 @@
     @apply bg-background text-foreground;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+}
+
+/* Native <select> styled to match shadcn inputs */
+.wm-select {
+  appearance: none;
+  padding-right: 2rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.625rem center;
+  background-size: 14px;
 }

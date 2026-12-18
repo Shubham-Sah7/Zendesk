@@ -85,7 +85,7 @@ export function CreateAgentView({
   const [hasCustomDescription, setHasCustomDescription] = React.useState(
     Boolean(
       initialDraft &&
-        initialDraft.description !== defaultPurpose.defaultDescription
+      initialDraft.description !== defaultPurpose.defaultDescription
     )
   )
   const [avatarId, setAvatarId] = React.useState<AgentAvatarId>(
@@ -291,7 +291,7 @@ export function CreateAgentView({
           {/* Basic Information */}
           <section
             aria-labelledby="basic-info-heading"
-            className="rounded-lg border border-border bg-card p-6"
+            className="rounded-xl border border-border bg-card p-6 shadow-card"
           >
             <div className="border-b border-border pb-4">
               <h3
@@ -301,7 +301,8 @@ export function CreateAgentView({
                 Basic information
               </h3>
               <p className="mt-0.5 text-xs text-text-tertiary">
-                Name, describe, and choose an icon so employees recognize this assistant.
+                Name, describe, and choose an icon so employees recognize this
+                assistant.
               </p>
             </div>
 
@@ -351,9 +352,7 @@ export function CreateAgentView({
                     Agent avatar
                   </Label>
                   <span className="text-xs text-text-tertiary">
-                    {
-                      AGENT_AVATARS.find((item) => item.id === avatarId)?.label
-                    }
+                    {AGENT_AVATARS.find((item) => item.id === avatarId)?.label}
                   </span>
                 </div>
 
@@ -391,7 +390,7 @@ export function CreateAgentView({
           {/* Choose Agent Purpose */}
           <section
             aria-labelledby="purpose-heading"
-            className="rounded-lg border border-border bg-card p-6"
+            className="rounded-xl border border-border bg-card p-6 shadow-card"
           >
             <div className="border-b border-border pb-4">
               <h3
@@ -448,7 +447,9 @@ export function CreateAgentView({
                             : "border-border-strong bg-background"
                         )}
                       >
-                        {isSelected && <Check className="size-3 stroke-[2.5]" />}
+                        {isSelected && (
+                          <Check className="size-3 stroke-[2.5]" />
+                        )}
                       </span>
                     </div>
 
@@ -469,7 +470,7 @@ export function CreateAgentView({
           {/* Agent Capabilities */}
           <section
             aria-labelledby="capabilities-heading"
-            className="rounded-lg border border-border bg-card p-6"
+            className="rounded-xl border border-border bg-card p-6 shadow-card"
           >
             <div className="flex items-center justify-between border-b border-border pb-4">
               <div>
@@ -480,11 +481,13 @@ export function CreateAgentView({
                   Agent capabilities
                 </h3>
                 <p className="mt-0.5 text-xs text-text-tertiary">
-                  Select the tasks this assistant is authorized to perform for employees.
+                  Select the tasks this assistant is authorized to perform for
+                  employees.
                 </p>
               </div>
-              <span className="font-mono text-xs text-text-tertiary tabular-nums">
-                {selectedCapabilities.length}/{AGENT_CAPABILITIES.length} selected
+              <span className="text-xs text-text-tertiary tabular-nums">
+                {selectedCapabilities.length}/{AGENT_CAPABILITIES.length}{" "}
+                selected
               </span>
             </div>
 
@@ -537,7 +540,7 @@ export function CreateAgentView({
           aria-label="Live preview"
           className="lg:sticky lg:top-22 lg:col-span-5"
         >
-          <div className="overflow-hidden rounded-lg border border-border bg-card">
+          <div className="overflow-hidden rounded-xl border border-border bg-card shadow-card">
             {/* Preview Window Bar */}
             <div className="flex items-center justify-between border-b border-border bg-surface px-5 py-3">
               <div className="flex items-center gap-2">
@@ -579,7 +582,7 @@ export function CreateAgentView({
                   </p>
                 </div>
               </div>
-              <span className="shrink-0 rounded-full border border-border bg-surface px-2 py-0.5 font-mono text-[11px] text-text-secondary tabular-nums">
+              <span className="shrink-0 rounded-full border border-border bg-surface px-2 py-0.5 text-[11px] text-text-secondary tabular-nums">
                 {selectedCapabilities.length} active
               </span>
             </div>
