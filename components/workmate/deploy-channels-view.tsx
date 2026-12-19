@@ -42,7 +42,7 @@ const TEAMS_CHANNEL_OPTIONS = [
 ]
 
 function SlackLogo() {
-  return <BrandLogo integrationId="int-slack" name="Slack" className="size-9" />
+  return <BrandLogo integrationId="int-slack" name="Slack" className="size-8" />
 }
 
 function TeamsLogo() {
@@ -50,7 +50,7 @@ function TeamsLogo() {
     <BrandLogo
       integrationId="int-teams"
       name="Microsoft Teams"
-      className="size-9"
+      className="size-8"
     />
   )
 }

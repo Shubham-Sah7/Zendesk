@@ -101,7 +101,7 @@ export function UsageAnalyticsChart({ data }: UsageAnalyticsChartProps) {
   return (
     <section
       aria-label="Usage analytics"
-      className="flex h-full flex-col justify-between rounded-xl border border-border bg-card p-5 shadow-card"
+      className="flex h-full flex-col rounded-xl border border-border bg-card p-5 shadow-card"
     >
       {/* Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -168,10 +168,10 @@ export function UsageAnalyticsChart({ data }: UsageAnalyticsChartProps) {
       </div>
 
       {/* Chart */}
-      <div className="mt-4">
+      <div className="mt-4 flex min-h-[230px] flex-1 flex-col">
         <ChartContainer
           config={chartConfig}
-          className="aspect-auto h-[230px] w-full"
+          className="aspect-auto min-h-[230px] w-full flex-1"
         >
           <ComposedChart
             data={data}

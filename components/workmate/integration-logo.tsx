@@ -36,25 +36,25 @@ export function IntegrationLogo({
   return (
     <div
       className={cn(
-        "flex size-9 shrink-0 items-center justify-center rounded-md border border-border bg-card shadow-xs",
+        "flex size-7 shrink-0 items-center justify-center",
         className
       )}
     >
       {brand && (
         <svg
           viewBox={brand.viewBox}
-          className="size-4.5"
+          className="size-full"
           aria-hidden="true"
           dangerouslySetInnerHTML={{ __html: brand.body }}
         />
       )}
 
       {integrationId === "website-url" && (
-        <Globe className="size-4.5 stroke-[1.75] text-text-secondary" />
+        <Globe className="size-6 stroke-[1.5] text-text-secondary" />
       )}
 
       {integrationId === "upload-files" && (
-        <FileUp className="size-4.5 stroke-[1.75] text-text-secondary" />
+        <FileUp className="size-6 stroke-[1.5] text-text-secondary" />
       )}
     </div>
   )

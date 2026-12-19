@@ -655,7 +655,7 @@ export function KnowledgeSourcesView({
                       <div className="flex items-center gap-3">
                         <IntegrationLogo
                           integrationId={source.integrationId}
-                          className="size-8"
+                          className="size-6"
                         />
                         <div>
                           <div className="text-[13.5px] font-medium text-text-primary">

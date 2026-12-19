@@ -6,6 +6,8 @@ import {
   CheckCircle2,
   Clock,
   Cpu,
+  LayoutDashboard,
+  LayoutPanelTop,
   MessageSquare,
   Plus,
 } from "lucide-react"
@@ -45,6 +47,8 @@ import { CreateAgentView, type AgentDraftConfig } from "./create-agent-view"
 import { DeployChannelsView } from "./deploy-channels-view"
 import { KnowledgeSourcesView } from "./knowledge-sources-view"
 import { KpiCard } from "./kpi-card"
+import { OnboardingView, type OnboardingResult } from "./onboarding-view"
+import { OverviewCommandCenter } from "./overview-command-center"
 import { RecentActivity } from "./recent-activity"
 import { SecondaryView } from "./secondary-views"
 import { SidebarNav } from "./sidebar-nav"
@@ -59,7 +63,10 @@ import { WorkflowsAafView } from "./workflows-aaf-view"
 
 interface DashboardShellProps {
   initialSection?: WorkspaceViewId
+  initialOverviewLayout?: OverviewLayout
 }
+
+type OverviewLayout = "classic" | "command"
 
 const DEFAULT_DRAFT_CONFIG: AgentDraftConfig = {
   purposeId: AGENT_PURPOSES[0].id,
@@ -73,7 +80,11 @@ const DEFAULT_DRAFT_CONFIG: AgentDraftConfig = {
 
 export function DashboardShell({
   initialSection = "overview",
+  initialOverviewLayout = "classic",
 }: DashboardShellProps) {
+  const [overviewLayout, setOverviewLayout] = React.useState<OverviewLayout>(
+    initialOverviewLayout
+  )
   const [activeSection, setActiveSection] =
     React.useState<WorkspaceViewId>(initialSection)
   const [overviewMode, setOverviewMode] = React.useState<"active" | "trial">(
@@ -306,6 +317,73 @@ export function DashboardShell({
     }
   }
 
+  function handleOnboardingComplete(result: OnboardingResult) {
+    const id = `agent-onb-${Date.now()}`
+    const existing = agents.find(
+      (a) => a.name.toLowerCase() === result.agentName.toLowerCase()
+    )
+    if (existing) {
+      // Same name as an agent we already have: activate it instead of duplicating.
+      setAgents((prev) =>
+        prev.map((a) =>
+          a.id === existing.id
+            ? {
+                ...a,
+                status: "Active",
+                lastActivity: "Just now",
+                knowledgeSources: Array.from(
+                  new Set([...a.knowledgeSources, ...result.knowledge])
+                ),
+              }
+            : a
+        )
+      )
+    }
+    setAgents((prev) =>
+      existing
+        ? prev
+        : [
+            {
+              id,
+              name: result.agentName,
+              status: "Active",
+              conversations: 0,
+              lastActivity: "Just now",
+              domain: result.template.domain,
+              description: result.template.description,
+              resolutionRate: 0,
+              avgResponseSeconds: 0,
+              knowledgeSources: result.knowledge,
+              workflows: [],
+              avatarId: result.template.avatarId,
+              featuredOnOverview: true,
+            },
+            ...prev,
+          ]
+    )
+    setActivities((prev) => [
+      {
+        id: `act-${id}`,
+        title: "AI agent went live.",
+        detail: `${result.agentName} deployed to ${result.channels
+          .map((c) => c.channel)
+          .join(", ")}`,
+        timestamp: "Just now",
+        category: "agent",
+        actor: "Alex Morgan",
+      },
+      ...prev,
+    ])
+    setTrialChecklist({
+      agentCreated: true,
+      knowledgeConnected: true,
+      actionFlowConfigured: trialChecklist.actionFlowConfigured,
+      agentValidated: true,
+      channelDeployed: true,
+    })
+    toast.success(`${result.agentName} is live`)
+  }
+
   function handleMarkAllNotificationsRead() {
     setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })))
   }
@@ -375,8 +453,8 @@ export function DashboardShell({
                       <button
                         type="button"
                         role="tab"
-                        aria-selected={overviewMode === "trial"}
-                        onClick={() => setOverviewMode("trial")}
+                        aria-selected={false}
+                        onClick={() => setActiveSection("setup")}
                         className={cn(
                           "rounded px-2.5 py-1 text-xs font-medium transition-colors",
                           overviewMode === "trial"
@@ -384,9 +462,49 @@ export function DashboardShell({
                             : "text-text-tertiary hover:text-text-secondary"
                         )}
                       >
-                        Trial Onboarding
+                        Setup guide
                       </button>
                     </div>
+
+                    {overviewMode === "active" && (
+                      <div
+                        role="radiogroup"
+                        aria-label="Dashboard layout"
+                        className="inline-flex rounded-md border border-border bg-surface p-0.5"
+                      >
+                        {(
+                          [
+                            {
+                              id: "classic",
+                              label: "Layout A",
+                              icon: LayoutDashboard,
+                            },
+                            {
+                              id: "command",
+                              label: "Layout B",
+                              icon: LayoutPanelTop,
+                            },
+                          ] as const
+                        ).map((option) => (
+                          <button
+                            key={option.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={overviewLayout === option.id}
+                            onClick={() => setOverviewLayout(option.id)}
+                            className={cn(
+                              "inline-flex items-center gap-1.5 rounded px-2.5 py-1 text-xs font-medium transition-colors",
+                              overviewLayout === option.id
+                                ? "bg-card text-text-primary shadow-2xs"
+                                : "text-text-tertiary hover:text-text-secondary"
+                            )}
+                          >
+                            <option.icon className="size-3.5" />
+                            {option.label}
+                          </button>
+                        ))}
+                      </div>
+                    )}
 
                     <Button
                       type="button"
@@ -404,6 +522,14 @@ export function DashboardShell({
                     status={trialChecklist}
                     onNavigate={(view) => setActiveSection(view)}
                     onUseTemplate={handleLaunchTemplate}
+                  />
+                ) : overviewLayout === "command" ? (
+                  <OverviewCommandCenter
+                    agents={agents}
+                    activities={activities}
+                    usageData={USAGE_ANALYTICS_7D}
+                    onSelectAgent={(agent) => setSelectedAgentId(agent.id)}
+                    onNavigate={setActiveSection}
                   />
                 ) : (
                   <>
@@ -498,6 +624,13 @@ export function DashboardShell({
                   </>
                 )}
               </div>
+            ) : activeSection === "setup" ? (
+              <OnboardingView
+                onComplete={handleOnboardingComplete}
+                onExit={() => setActiveSection("overview")}
+                onOpenWorkflows={() => setActiveSection("workflows")}
+                onOpenIntegrations={() => setActiveSection("integrations")}
+              />
             ) : activeSection === "create-agent" ? (
               <CreateAgentView
                 initialDraft={agentDraft}

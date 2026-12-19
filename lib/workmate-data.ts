@@ -1,5 +1,6 @@
 export type NavSectionId =
   | "overview"
+  | "setup"
   | "ai-agents"
   | "knowledge-sources"
   | "workflows"
@@ -22,6 +23,7 @@ export interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { id: "overview", label: "Overview" },
+  { id: "setup", label: "Setup guide" },
   { id: "ai-agents", label: "AI Agents" },
   { id: "knowledge-sources", label: "Knowledge Sources" },
   { id: "workflows", label: "Workflows" },
@@ -62,7 +64,11 @@ export const INITIAL_AGENTS: AIAgent[] = [
       "Resolves SSO lockouts, VPN connectivity issues, and provisions approved SaaS tools via Okta and Jira.",
     resolutionRate: 82,
     avgResponseSeconds: 9,
-    knowledgeSources: ["Confluence IT Wiki", "Okta Directory Docs", "Jira Service Desk"],
+    knowledgeSources: [
+      "Confluence IT Wiki",
+      "Okta Directory Docs",
+      "Jira Service Desk",
+    ],
     workflows: ["Okta Software Access Approval", "MFA Reset Verification"],
     featuredOnOverview: true,
     avatarId: "shield-blue",
@@ -78,7 +84,11 @@ export const INITIAL_AGENTS: AIAgent[] = [
       "Answers questions on PTO accruals, parental leave, open enrollment, and company handbook policies.",
     resolutionRate: 76,
     avgResponseSeconds: 13,
-    knowledgeSources: ["Employee Handbook 2026", "Workday Benefits Guide", "Confluence HR Policies"],
+    knowledgeSources: [
+      "Employee Handbook 2026",
+      "Workday Benefits Guide",
+      "Confluence HR Policies",
+    ],
     workflows: ["PTO Balance Check", "Employment Verification Letter"],
     featuredOnOverview: true,
     avatarId: "sparkles-teal",
@@ -391,7 +401,8 @@ export const INTEGRATIONS: IntegrationItem[] = [
     name: "Okta",
     category: "Identity & Access",
     status: "Connected",
-    description: "Automated app provisioning, group assignment, and MFA resets.",
+    description:
+      "Automated app provisioning, group assignment, and MFA resets.",
   },
   {
     id: "int-workday",
@@ -707,13 +718,15 @@ export const AGENT_CAPABILITIES: AgentCapabilityOption[] = [
   {
     id: "cap-answer",
     label: "Answer employee questions.",
-    helper: "Uses connected company knowledge sources with cited policy answers.",
+    helper:
+      "Uses connected company knowledge sources with cited policy answers.",
     defaultEnabled: true,
   },
   {
     id: "cap-raise-requests",
     label: "Help employees raise support requests.",
-    helper: "Collects required details and opens structured tickets automatically.",
+    helper:
+      "Collects required details and opens structured tickets automatically.",
     defaultEnabled: true,
   },
   {
@@ -725,7 +738,8 @@ export const AGENT_CAPABILITIES: AgentCapabilityOption[] = [
   {
     id: "cap-escalate",
     label: "Escalate complex issues to human support.",
-    helper: "Routes sensitive or unresolved threads to the right specialist queue.",
+    helper:
+      "Routes sensitive or unresolved threads to the right specialist queue.",
     defaultEnabled: false,
   },
 ]
@@ -875,11 +889,7 @@ export const INITIAL_CONNECTED_SOURCES: ConnectedKnowledgeSource[] = [
 
 export type KnowledgePermissionMode = "all" | "restricted"
 
-export type AgentToneId =
-  | "professional"
-  | "friendly"
-  | "concise"
-  | "empathetic"
+export type AgentToneId = "professional" | "friendly" | "concise" | "empathetic"
 
 export interface AgentToneOption {
   id: AgentToneId
@@ -912,8 +922,7 @@ export const AGENT_TONES: AgentToneOption[] = [
     id: "concise",
     label: "Concise",
     description: "Short, direct answers with zero filler.",
-    sampleFollowUp:
-      "I can help troubleshoot. Are you on Windows or macOS?",
+    sampleFollowUp: "I can help troubleshoot. Are you on Windows or macOS?",
     sampleDirect:
       "Check Activity Monitor / Task Manager for high CPU apps, ensure 15%+ free disk space, and reboot.",
   },
@@ -1140,7 +1149,8 @@ export const INITIAL_TEST_SCENARIOS: TestScenario[] = [
       },
       {
         step: "2. Knowledge retrieval",
-        detail: "Retrieved 3 chunks from IT Access Policy (Figma license rules)",
+        detail:
+          "Retrieved 3 chunks from IT Access Policy (Figma license rules)",
         durationMs: 420,
         status: "Passed",
       },
@@ -1207,13 +1217,15 @@ export const INITIAL_TEST_SCENARIOS: TestScenario[] = [
     executionTrace: [
       {
         step: "1. Intent classification",
-        detail: "Matched 'Hardware performance troubleshooting' (confidence 0.94)",
+        detail:
+          "Matched 'Hardware performance troubleshooting' (confidence 0.94)",
         durationMs: 130,
         status: "Passed",
       },
       {
         step: "2. Knowledge retrieval",
-        detail: "Retrieved macOS Endpoint Troubleshooting Guide from IT Policies",
+        detail:
+          "Retrieved macOS Endpoint Troubleshooting Guide from IT Policies",
         durationMs: 490,
         status: "Passed",
       },
@@ -1498,11 +1510,7 @@ export const STARTER_AGENT_TEMPLATES: StarterAgentTemplate[] = [
       "Preconfigured for SSO resets, laptop troubleshooting, and Okta software access approvals.",
     setupTime: "2 min setup",
     avatarId: "shield-blue",
-    capabilities: [
-      "cap-answer",
-      "cap-raise-requests",
-      "cap-software-access",
-    ],
+    capabilities: ["cap-answer", "cap-raise-requests", "cap-software-access"],
     recommendedSources: ["IT Policies", "Security Guidelines"],
   },
   {
@@ -1610,7 +1618,8 @@ export const INITIAL_ACTION_FLOWS: ActionFlowDefinition[] = [
         type: "collect",
         title: "Collect application & project details",
         connector: "WorkMate AI Form",
-        summary: "Extracts application name (Figma) and target project (Project Alpha)",
+        summary:
+          "Extracts application name (Figma) and target project (Project Alpha)",
         configDetail: "Required slots: application_name, project_name",
       },
       {
@@ -1619,7 +1628,8 @@ export const INITIAL_ACTION_FLOWS: ActionFlowDefinition[] = [
         title: "Check license cost & security tier",
         connector: "IT Access Policy",
         summary: "Branches based on whether software requires manager sign-off",
-        configDetail: "If license_tier == 'Paid' OR app == 'Figma' -> Require Approval",
+        configDetail:
+          "If license_tier == 'Paid' OR app == 'Figma' -> Require Approval",
         branchLabel: "Paid or restricted SaaS -> Manager approval",
       },
       {
@@ -1627,7 +1637,8 @@ export const INITIAL_ACTION_FLOWS: ActionFlowDefinition[] = [
         type: "approval",
         title: "Send manager approval card",
         connector: "Slack & Teams Adaptive Card",
-        summary: "Sends interactive Approve / Decline card to reporting manager",
+        summary:
+          "Sends interactive Approve / Decline card to reporting manager",
         configDetail: "Timeout: 24 hours · Escalate to IT Lead if unanswered",
       },
       {
@@ -1636,7 +1647,8 @@ export const INITIAL_ACTION_FLOWS: ActionFlowDefinition[] = [
         title: "Provision Okta application group",
         connector: "Okta Identity",
         summary: "Assigns employee to Okta app group and logs audit record",
-        configDetail: "Action: okta.users.assignGroup(group_id='figma-editors')",
+        configDetail:
+          "Action: okta.users.assignGroup(group_id='figma-editors')",
       },
       {
         id: "step-6",
@@ -1709,7 +1721,8 @@ export const INITIAL_ACTION_FLOWS: ActionFlowDefinition[] = [
         type: "action",
         title: "Fetch employee record from Workday",
         connector: "Workday HRIS",
-        summary: "Reads start date, title, and employment status via scoped ACL",
+        summary:
+          "Reads start date, title, and employment status via scoped ACL",
         configDetail: "Fields: legal_name, start_date, role_title",
       },
       {
@@ -1738,7 +1751,8 @@ export const INITIAL_ACTION_FLOWS: ActionFlowDefinition[] = [
         type: "trigger",
         title: "Expense receipt pre-check requested",
         connector: "Slack / Microsoft Teams",
-        summary: "Triggers when employee uploads a receipt or asks about limits",
+        summary:
+          "Triggers when employee uploads a receipt or asks about limits",
         configDetail: "Intent: expense_policy_check",
       },
       {

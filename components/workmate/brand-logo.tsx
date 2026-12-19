@@ -42,14 +42,14 @@ export function BrandLogo({ integrationId, name, className }: BrandLogoProps) {
   return (
     <div
       className={cn(
-        "flex size-8 shrink-0 items-center justify-center rounded-md border border-border bg-card",
+        "flex size-7 shrink-0 items-center justify-center",
         className
       )}
     >
       {svg ? (
         <svg
           viewBox={svg.viewBox}
-          className="size-4.5"
+          className="size-full"
           role="img"
           aria-label={`${name} logo`}
           dangerouslySetInnerHTML={{ __html: svg.body }}
@@ -58,9 +58,9 @@ export function BrandLogo({ integrationId, name, className }: BrandLogoProps) {
         <Image
           src={src}
           alt={`${name} logo`}
-          width={18}
-          height={18}
-          className="size-4.5 object-contain"
+          width={48}
+          height={48}
+          className="size-full object-contain"
         />
       ) : (
         <span className="text-[11px] font-semibold text-text-secondary">

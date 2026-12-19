@@ -10,6 +10,7 @@ import {
   GitBranch,
   LayoutDashboard,
   MessageSquare,
+  Rocket,
   Settings,
 } from "lucide-react"
 
@@ -25,6 +26,7 @@ const NAV_ICONS: Record<
   React.ComponentType<{ className?: string }>
 > = {
   overview: LayoutDashboard,
+  setup: Rocket,
   "ai-agents": Cpu,
   "knowledge-sources": BookOpen,
   workflows: GitBranch,
@@ -54,7 +56,7 @@ export function SidebarNav({
       {/* Brand Header */}
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-sidebar-border px-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 shrink-0 items-center justify-center rounded-md border border-border bg-white px-2 py-1">
+          <div className="flex h-10 shrink-0 items-center justify-center">
             <Image
               src="/zendesk-logo.png"
               alt="Zendesk"
