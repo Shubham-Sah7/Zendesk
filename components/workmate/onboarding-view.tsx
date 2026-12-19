@@ -615,7 +615,7 @@ function StepAgent({
               )}
             >
               {selected && (
-                <span className="absolute top-3 right-3 flex size-4 items-center justify-center rounded-full bg-primary text-white">
+                <span className="absolute top-3 right-3 flex size-4 items-center justify-center rounded-full bg-primary text-primary-foreground">
                   <Check className="size-2.5" />
                 </span>
               )}

@@ -23,7 +23,7 @@ type MetricView = "combined" | "conversations" | "resolution"
 const chartConfig = {
   conversations: {
     label: "Conversations",
-    color: "#2563eb",
+    color: "#9cc22a",
   },
   resolutionRate: {
     label: "AI resolution trend",
@@ -220,15 +220,15 @@ export function UsageAnalyticsChart({ data }: UsageAnalyticsChartProps) {
                 type="monotone"
                 dataKey="conversations"
                 name="Conversations"
-                stroke="#2563eb"
-                fill="#2563eb"
+                stroke="#9cc22a"
+                fill="#9cc22a"
                 fillOpacity={0.07}
                 isAnimationActive={false}
                 strokeWidth={2}
-                dot={{ r: 3, fill: "#2563eb", strokeWidth: 0 }}
+                dot={{ r: 3, fill: "#9cc22a", strokeWidth: 0 }}
                 activeDot={{
                   r: 5,
-                  fill: "#2563eb",
+                  fill: "#9cc22a",
                   stroke: "#ffffff",
                   strokeWidth: 2,
                 }}

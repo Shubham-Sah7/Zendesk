@@ -40,7 +40,7 @@ interface OverviewCommandCenterProps {
 }
 
 const volumeChartConfig = {
-  resolved: { label: "Resolved by AI", color: "#2563eb" },
+  resolved: { label: "Resolved by AI", color: "#9cc22a" },
   escalated: { label: "Escalated to human", color: "#cbd5e1" },
 } satisfies ChartConfig
 
@@ -379,7 +379,7 @@ export function OverviewCommandCenter({
               <Bar
                 dataKey="resolved"
                 stackId="v"
-                fill="#2563eb"
+                fill="#9cc22a"
                 isAnimationActive={false}
               />
               <Bar
